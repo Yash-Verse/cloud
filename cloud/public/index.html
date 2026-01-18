@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login Page</title>
+</head>
+
+<body>
+
+<h2>Login</h2>
+
+<form onsubmit="login(); return false;">
+    <label>Username:</label><br>
+    <input type="text" id="username"><br><br>
+
+    <label>Password:</label><br>
+    <input type="password" id="password"><br><br>
+
+    <input type="submit" value="Login">
+</form>
+
+<p id="msg"></p>
+
+<script>
+    // Simple database
+    if (!localStorage.getItem("user")) {
+        localStorage.setItem(
+            "user",
+            JSON.stringify({ id: "admin", password: "1234" })
+        );
+    }
+
+    function login() {
+        let u = document.getElementById("username").value;
+        let p = document.getElementById("password").value;
+
+        let user = JSON.parse(localStorage.getItem("user"));
+
+        if (u === user.id && p === user.password) {
+            window.location.href = "m.html";   // 🔗 link to next page
+        } else {
+            document.getElementById("msg").innerText = "Invalid Login!";
+        }
+    }
+</script>
+<script type="module">
+  // Import the functions you need from the SDKs you need
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/12.8.0/firebase-app.js";
+  import { getAnalytics } from "https://www.gstatic.com/firebasejs/12.8.0/firebase-analytics.js";
+  // TODO: Add SDKs for Firebase products that you want to use
+  // https://firebase.google.com/docs/web/setup#available-libraries
+
+  // Your web app's Firebase configuration
+  // For Firebase JS SDK v7.20.0 and later, measurementId is optional
+  const firebaseConfig = {
+    apiKey: "AIzaSyDBHEGn9qp2gQ5H7b9Mjk49Vc-yuJowC4k",
+    authDomain: "cloud-5fc42.firebaseapp.com",
+    projectId: "cloud-5fc42",
+    storageBucket: "cloud-5fc42.firebasestorage.app",
+    messagingSenderId: "338417111737",
+    appId: "1:338417111737:web:f394ad964858464557c168",
+    measurementId: "G-9QEQBQWS60"
+  };
+
+  // Initialize Firebase
+  const app = initializeApp(firebaseConfig);
+  const analytics = getAnalytics(app);
+</script>
+
+</body>
+</html>
